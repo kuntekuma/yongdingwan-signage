@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174b46"><title>永字七巧板 · 形态编辑器</title>
+<style>
+:root{--paper:#f4f2e9;--card:#faf9f3;--ink:#153c36;--green:#174b46;--muted:#53675e;--faint:#c8d0c4;--orange:#ad5633;--rule:#c3cabf;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;--sans:Inter,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid transparent;background:none}button:disabled{cursor:default;opacity:.42}button:focus-visible,input:focus-visible,select:focus-visible,.point:focus-visible{outline:3px solid #ac5a39;outline-offset:3px}button:active:enabled{transform:translateY(1px)}svg{display:block}.top{background:var(--green);color:#f3f1e6}.topinner,.wrap{max-width:1450px;margin:auto;padding:0 clamp(18px,4.2vw,72px)}.topinner{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand,.actions,.btn,.seg,.fieldrow,.viewhead,.titleline,.tool,.panelhead,.statusbar,.xy,.stepfields{display:flex;align-items:center}.brand{gap:12px;font-weight:650;letter-spacing:.06em}.brand svg{width:23px;height:23px}.eng{font:11px var(--mono);letter-spacing:.12em;opacity:.8}.topnav{display:flex;gap:8px;align-items:center}.topnav span{font-size:13px;letter-spacing:.13em}.topnav i{width:21px;height:1px;background:#8ca79c}.titleline{justify-content:space-between;gap:16px;padding:30px 0 25px}.titleline h1{font-size:clamp(32px,3.2vw,49px);letter-spacing:-.055em;line-height:1.12;font-weight:650;margin:0}.titlegroup{display:flex;align-items:baseline;gap:17px}.subtitle{font-size:17px;color:var(--muted)}.actions{gap:8px}.btn{justify-content:center;gap:8px;padding:9px 15px;min-height:40px;border:1px solid var(--rule);background:transparent;border-radius:5px;font-size:14px;font-weight:580;white-space:nowrap}.btn:hover:enabled{background:#e5e9df}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover:enabled{background:#0f3b37}.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.workspace{border:1px solid var(--rule);border-radius:7px;overflow:hidden;background:var(--card)}.views{display:grid;grid-template-columns:1fr 1fr}.view{min-width:0;display:flex;flex-direction:column}.view.editor{border-right:1px solid var(--rule)}.viewhead{justify-content:space-between;gap:12px;padding:16px 22px 0}.viewhead h2,.panelhead h2{font-size:18px;letter-spacing:-.035em;margin:0;line-height:1.3;font-weight:640}.viewhead .code{font:12px var(--mono);color:var(--muted);letter-spacing:.04em}.plate{background:#e9ece1}.viewport{height:clamp(285px,38.5vh,445px);min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 30px 13px}.viewport svg{width:100%;height:100%;overflow:visible}.editor .viewport svg{touch-action:none;-webkit-user-select:none;user-select:none}.point{cursor:grab}.point:active{cursor:grabbing}.hit{fill:transparent}.point .knob{fill:var(--card);stroke:var(--green);stroke-width:.048}.point.sel .knob{fill:var(--orange);stroke:var(--card);stroke-width:.038}.point .halo{fill:none;stroke:transparent;stroke-width:.026}.point.sel .halo,.point:focus-visible .halo{stroke:var(--orange)}.point:hover .knob{fill:#cf9f76}.viewfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:40px;padding:6px 22px 12px;color:var(--muted);font-size:13px}.legend{display:inline-flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border:1.5px solid var(--green);border-radius:50%;display:inline-block}.dot.active{background:var(--orange);border:0}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.params{display:grid;grid-template-columns:1.19fr 1fr 1fr;margin-top:20px;border:1px solid var(--rule);border-radius:7px;background:var(--card)}.param{padding:17px 21px 19px;min-width:0}.param+.param{border-left:1px solid var(--rule)}.panelhead{justify-content:space-between;gap:10px;margin-bottom:12px}.panelhead h2{font-size:16px}.unit{color:var(--muted);font-size:12px}.xy{gap:8px;flex-wrap:wrap}.numlabel{display:inline-flex;align-items:center;gap:5px;font:13px var(--mono);color:var(--muted)}.numlabel input,.val{border:1px solid var(--rule);border-radius:4px;background:#fffef8;text-align:center;font:15px var(--mono);height:34px;width:62px;appearance:textfield;padding:0 3px}.numlabel input:disabled{background:#eeeee6;color:#6c7770}.numlabel input::-webkit-inner-spin-button,.val::-webkit-inner-spin-button{appearance:none}.val{width:65px}.pointselect,.snapselect{border:1px solid var(--rule);border-radius:4px;background:#f6f6ed;font-size:13px;height:33px;padding:2px 7px}.pointselect{max-width:120px}.snapselect{max-width:120px}.tool{gap:7px;font-size:13px;color:var(--muted)}.compass{font-family:var(--mono)}.range{display:block;appearance:none;--fill:0%;background:transparent;height:26px;width:100%;margin:8px 0 0;cursor:pointer;accent-color:var(--green)}.range::-webkit-slider-runnable-track{background:var(--rule);height:4px;border-radius:3px}.range::-moz-range-track{background:var(--rule);height:4px}.range::-moz-range-progress{background:var(--green);height:4px}.range::-webkit-slider-thumb{appearance:none;background:var(--green);border:2px solid var(--card);box-shadow:0 0 0 1px var(--green);border-radius:100%;height:17px;width:17px;margin-top:-6.5px}.range::-moz-range-thumb{height:14px;width:14px;background:var(--green);border:2px solid var(--card);border-radius:100%;box-shadow:0 0 0 1px var(--green)}.ruler{display:flex;justify-content:space-between;color:var(--muted);font:12px var(--mono);margin-top:2px}.fieldrow{gap:6px}.paramnote{margin:9px 0 0;font-size:12px;color:var(--muted)}.statusbar{justify-content:space-between;gap:15px;padding:15px 0 25px}.history{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.plain{display:inline-flex;gap:5px;align-items:center;min-height:36px;font-size:13px;color:var(--muted);border-radius:4px;padding:4px 8px}.plain:hover:enabled{background:#e5e9df}.history .sep{height:16px;width:1px;background:var(--rule);margin:0 5px}.status{margin:0;text-align:right;font-size:13px;color:var(--muted)}.mobileviews{display:none}.hidden{display:none}
+@media(min-height:900px) and (min-width:900px){.viewport{height:44vh}}
+@media(max-width:920px){.eng{display:none}.param{padding:15px}.titleline{padding:24px 0 19px}.viewport{padding:9px 20px; height:31vw;min-height:255px}.params{grid-template-columns:1.15fr 1fr 1fr}.xy{gap:6px}.pointselect{max-width:100%}.coord {display:flex;gap:7px}.viewhead{padding:14px 15px 0}.viewfoot{padding:6px 15px 10px}}
+@media(max-width:680px){.topinner{min-height:44px}.topnav span{font-size:12px}.titlegroup{gap:7px;align-items:flex-start;flex-direction:column}.titleline{align-items:flex-end;padding:19px 0 15px}.subtitle{font-size:13px}.actions{gap:5px}.btn{min-height:36px;padding:7px 9px;font-size:12px;gap:5px}.btn .ic{width:14px;height:14px}.mobileviews{display:flex;gap:3px;padding:3px;background:#e4e7dd;border-radius:5px;width:max-content;margin:0 0 9px}.mobileviews button{padding:4px 13px;font-size:13px;border-radius:3px}.mobileviews button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px #163a321c}.viewhead{padding:12px 10px 0}.viewhead h2{font-size:15px}.viewhead .code{font-size:10px}.viewfoot{padding:4px 10px 9px;font-size:11px;min-height:27px}.viewfoot .gridnote,.viewhead .metaWord{display:none}.viewport{height:clamp(148px,43vw,250px);min-height:0;padding:5px}.views[data-mode=edit],.views[data-mode=preview]{grid-template-columns:1fr}.views[data-mode=edit] .plate,.views[data-mode=preview] .editor{display:none}.views[data-mode=edit] .editor{border-right:0}.views:not([data-mode=both]) .viewport{height:clamp(260px,75vw,420px)}.params{grid-template-columns:1fr 1fr;margin-top:10px}.param{padding:11px 12px}.param:first-child{grid-column:1/-1;border-bottom:1px solid var(--rule)}.param:nth-child(2){border-left:0}.panelhead{margin-bottom:6px}.panelhead h2{font-size:14px}.param .tool{font-size:12px}.paramnote{font-size:12px;line-height:1.35}.xy{gap:10px}.numlabel input{width:55px}.val{width:47px;height:30px;font-size:13px}.fieldrow{gap:3px}.statusbar{align-items:flex-start;flex-direction:column;gap:1px;padding:6px 0 15px}.status{text-align:left;padding-left:6px}.unit{font-size:11px}.pointselect,.snapselect{font-size:13px}.topnav i{display:none}}
+@media(max-width:365px){.btn{padding:6px}.actions .ic{display:none}.titleline h1{font-size:28px}.viewhead .code{display:none}.param{padding:10px}.wrap,.topinner{padding-left:11px;padding-right:11px}}
+.topnav a{color:inherit}.compact .top,.compact .titleline,.compact .mobileviews,.compact .viewfoot,.compact .view.plate,.compact .paramnote{display:none!important}.compact .wrap{padding:3px;max-width:none}.compact .workspace,.compact .views,.compact .params{display:block!important;margin:0}.compact .viewport{height:190px;min-height:0;aspect-ratio:auto}.compact .viewport svg{height:190px}.compact .param{margin:5px 0;padding:7px}.compact .param h2,.compact .viewhead h2{font-size:13px}.compact .xy{display:flex;flex-wrap:wrap}.compact .xy .pointselect{width:100%}.compact .statusbar{flex-wrap:wrap}.compact .status{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="vector" viewBox="0 0 24 24"><path d="M5 6h14v13H5z"/><path d="M3 4h4v4H3zm14 0h4v4h-4zM3 17h4v4H3zm14 0h4v4h-4z" fill="currentColor"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></symbol><symbol id="redo" viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m4-5H10a6 6 0 0 0 0 12" transform="translate(0 -2)"/></symbol>
+</defs></svg>
+<header class="top"><div class="topinner"><div class="brand"><svg id="brandMark" viewBox="0 0 8 8" aria-hidden="true"></svg><span>永定湾公园</span><span class="eng">YONGDING BAY PARK</span></div><div class="topnav"><i></i><a id="openSign" href="index.html" target="_blank" rel="noopener">打开立面拼贴台</a></div></div></header>
+<main class="wrap">
+<div class="titleline"><div class="titlegroup"><h1>永字七巧板</h1><span class="subtitle">形态编辑器</span></div><div class="actions"><button class="btn" id="saveHtml"><svg class="ic"><use href="#download"/></svg>下载 HTML</button><button class="btn main" id="saveSvg"><svg class="ic"><use href="#vector"/></svg>导出 SVG</button></div></div>
+<nav class="mobileviews" aria-label="画布布局"><button data-view="both" aria-pressed="true">对照</button><button data-view="edit" aria-pressed="false">放大骨架</button><button data-view="preview" aria-pressed="false">放大母形</button></nav>
+<section class="workspace" aria-label="设计画布"><div class="views" id="views" data-mode="both">
+<article class="view editor"><div class="viewhead"><h2>切割骨架</h2><span class="code">8 × 8</span></div><div class="viewport"><svg id="skeleton" viewBox="-.78 -.7 9.45 9.35" preserveAspectRatio="xMidYMid meet" aria-label="八格骨架，选择并拖动端点，或按方向键微调"><g id="grid"></g><g id="cutLines"></g><g id="handles"></g></svg></div><div class="viewfoot"><span class="legend"><i class="dot active"></i>拖动端点</span><span class="gridnote">左上角为原点</span></div></article>
+<article class="view plate"><div class="viewhead"><h2>圆角母形</h2><span class="code">7 片</span></div><div class="viewport"><svg id="preview" viewBox="-.7 -.7 9.4 9.35" role="img" aria-label="七块板的实时预览"><g id="pieces" fill="#174B46"></g></svg></div><div class="viewfoot"><span class="legend"><i class="dot" style="background:#174b46"></i>河湾青</span><span class="gridnote mono">#174B46</span></div></article>
+</div></section>
+<section class="params" aria-label="编辑参数"><div class="param"><div class="panelhead"><h2>端点位置</h2><label class="tool">拖动吸附<select class="snapselect" id="snap"><option value="1">整格</option><option selected value=".25">¼ 格</option><option value=".01">自由</option></select></label></div><div class="xy"><select id="pointSelect" class="pointselect" aria-label="选择端点"></select><label class="numlabel">X <input type="number" step=".01" id="x" aria-label="端点 X 坐标"></label><label class="numlabel">Y <input type="number" step=".01" id="y" aria-label="端点 Y 坐标"></label></div><p class="paramnote" id="pointHelp"></p></div>
+<div class="param"><div class="panelhead"><h2><label for="gap">缝隙宽度</label></h2><div class="fieldrow"><input class="val" id="gapNum" type="number" min="0" step=".01" aria-label="缝隙宽度数值"><span class="unit">格</span></div></div><input class="range" id="gap" type="range" min="0" max=".80" step=".01"><div class="ruler"><span>0</span><span id="gapMax">0.80</span></div></div>
+<div class="param"><div class="panelhead"><h2><label for="radius">圆角半径</label></h2><div class="fieldrow"><input class="val" id="radiusNum" type="number" min="0" max="1" step=".01" aria-label="圆角半径数值"><span class="unit">格</span></div></div><input class="range" id="radius" type="range" min="0" max="1" step=".01"><div class="ruler"><span>0</span><span>1.00</span></div></div></section>
+<div class="statusbar"><div class="history"><button id="back" class="plain" disabled><svg class="ic"><use href="#undo"/></svg>撤销</button><button id="forward" class="plain" disabled><svg class="ic"><use href="#redo"/></svg>重做</button><i class="sep"></i><button id="reset" class="plain">恢复标准母形</button></div><p class="status" role="status" aria-live="polite" id="status"></p></div>
+</main><script type="application/json" id="documentState">null</script>
+<script id="editorCode">
+'use strict';
+const $=id=>document.getElementById(id);
+const standard={top:5,bottom:5,head:3,west:2,foot:3,eastTop:2,eastLow:7,j1:2,j2:3,j3:4,gap:.20,radius:.24};
+const nodes=[
+ ['head','上斜起点','x'],['top','中轴顶端','x'],['bottom','中轴底端','x'],['west','左边端点','y'],['foot','左下端点','x'],['eastTop','右上端点','y'],['eastLow','右下端点','y'],['j1','上斜交点','axis'],['j2','左侧交点','axis'],['j3','右侧交点','axis']
+];
+const faces=[['nw','head','j1','j2','west'],['head','top','j1'],['top','ne','eastTop','j3'],['west','j2','foot','sw'],['j2','bottom','foot'],['j3','eastTop','eastLow'],['j3','eastLow','se','bottom']];
+const cuts=[['top','bottom'],['head','j1'],['west','j2'],['j2','foot'],['j3','eastTop'],['j3','eastLow']];
+const names=['横板','点板','右肩板','左腹板','楔板','侧角板','右足板'];
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), rnd=x=>Math.round(x*100)/100, fixed=x=>x.toFixed(2);
+const add=(a,v,t)=>[a[0]+v[0]*t,a[1]+v[1]*t], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1], cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+const unit=v=>{const len=Math.hypot(...v);return [v[0]/len,v[1]/len]};
+function positions(s){
+ const axis=y=>[s.top+(s.bottom-s.top)*y/8,y];
+ return {nw:[0,0],ne:[8,0],se:[8,8],sw:[0,8],top:axis(0),bottom:axis(8),head:[s.head,0],west:[0,s.west],foot:[s.foot,8],eastTop:[8,s.eastTop],eastLow:[8,s.eastLow],j1:axis(s.j1),j2:axis(s.j2),j3:axis(s.j3)};
+}
+function inset(raw,gap){
+ const lines=raw.map((a,i)=>{const b=raw[(i+1)%raw.length],u=unit(sub(b,a));
+ const outer=[0,1].some(k=>a[k]===b[k]&&(a[k]===0||a[k]===8));
+ return {a:add(a,[-u[1],u[0]],outer?0:gap/2),u};});
+ const points=lines.map((line,i)=>{const prev=lines[(i+lines.length-1)%lines.length];return add(prev.a,prev.u,cross(sub(line.a,prev.a),line.u)/cross(prev.u,line.u))});
+ return {points,lines};
+}
+function limits(raw){
+ const {points,lines}=inset(raw,1);let max=.8;
+ for(let i=0;i<raw.length;i++){
+  const j=(i+1)%raw.length, len=Math.hypot(...sub(raw[j],raw[i]));
+  const shrink=len-dot(sub(points[j],points[i]),lines[i].u);
+  if(shrink>0)max=Math.min(max,(len-.015)/shrink);
+ }
+ return max;
+}
+function baseGeometry(s){
+ const pts=positions(s),polys=faces.map(ids=>ids.map(k=>pts[k]));
+ const valid=polys.every(p=>p.every((b,i)=>cross(sub(b,p[(i+p.length-1)%p.length]),sub(p[(i+1)%p.length],b))>.018));
+ if(!valid)return null;
+ const gapMax=Math.floor((Math.min(...polys.map(limits))+1e-9)*100)/100;
+ return {pts,polys,gapMax};
+}
+function rounded(p,r){
+ const coord=v=>v.map(x=>Number(x.toFixed(5))).join(' ');
+ if(r<1e-8)return {path:'M '+p.map(coord).join(' L ')+' Z',used:0};
+ const angles=p.map((b,i)=>{const u=unit(sub(p[(i+p.length-1)%p.length],b)),v=unit(sub(p[(i+1)%p.length],b));return {u,v,k:1/Math.tan(Math.acos(clamp(dot(u,v),-1,1))/2)};});
+ let used=r;
+ for(let i=0;i<p.length;i++){const j=(i+1)%p.length;used=Math.min(used,Math.hypot(...sub(p[i],p[j]))/(angles[i].k+angles[j].k)*.999999)}
+ const radius=Number(used.toFixed(7));
+ const path=p.map((b,i)=>{const {u,v,k}=angles[i];return (i?'L ':'M ')+coord(add(b,u,k*used))+' A '+radius+' '+radius+' 0 0 1 '+coord(add(b,v,k*used));}).join(' ')+' Z';
+ return {path,used};
+}
+function shape(s,g=baseGeometry(s)){return g.polys.map(poly=>rounded(inset(poly,s.gap).points,s.radius));}
+const spacing=.16;
+function bounds(key,s){
+ const lo=spacing,hi=8-spacing;
+ switch(key){
+ case 'head':return [lo,s.top-spacing];case 'top':return [s.head+spacing,hi];
+ case 'foot':return [lo,s.bottom-spacing];case 'bottom':return [s.foot+spacing,hi];
+ case 'eastTop':return [lo,s.eastLow-spacing];case 'eastLow':return [s.eastTop+spacing,hi];
+ case 'j1':return [lo,s.j2-spacing];case 'j2':return [s.j1+spacing,s.j3-spacing];case 'j3':return [s.j2+spacing,hi];default:return [lo,hi];}
+}
+function validState(s){
+ if(!s||Object.keys(standard).some(k=>!Number.isFinite(s[k])))return false;
+ if(s.gap<0||s.radius<0||s.radius>1)return false;
+ if(nodes.some(([k])=>{const [a,b]=bounds(k,s);return s[k]+1e-7<a||s[k]-1e-7>b}))return false;
+ const g=baseGeometry(s);return g&&s.gap<=g.gapMax+1e-7;
+}
+let cfg={...standard},selected='eastLow',snap=.25;
+try{const saved=JSON.parse($('documentState').textContent);if(saved&&validState(saved.cfg)){cfg={...saved.cfg};if(nodes.some(n=>n[0]===saved.selected))selected=saved.selected;if([1,.25,.01].includes(saved.snap))snap=saved.snap;}}catch{}
+const geometryKey='yd-live-motifs-v1';
+const embedded=window.parent!==window;
+if(embedded)document.documentElement.classList.add('compact');
+const online=/^https?:\/\//.test(document.baseURI);
+let lastConfig='';
+try{
+ const packet=embedded?window.parent.readYongdingGeometry():online?JSON.parse(localStorage.getItem(geometryKey)):null;
+ if(packet&&validState(packet.cfg))cfg={...packet.cfg};
+}catch{}
+function publishGeometry(){
+ const key=JSON.stringify(cfg);
+ if(key===lastConfig)return;
+ const measurement=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ measurement.setAttribute('aria-hidden','true');measurement.style.cssText='position:absolute;left:-9999px;visibility:hidden;width:8px;height:8px';
+ const copies=$('pieces').cloneNode(true);copies.removeAttribute('id');measurement.append(copies);document.body.append(measurement);
+ const shapes=Array.from(copies.children,path=>{
+  const box=path.getBBox();
+  return {d:path.getAttribute('d'),b:[box.x,box.y,box.width,box.height]};
+ });
+ measurement.remove();
+ if(shapes.some(shape=>!shape.b[2]||!shape.b[3]))return;
+ lastConfig=key;
+ const packet={cfg:{...cfg},shapes};
+ if(!embedded)$('openSign').hash='motifs='+encodeURIComponent(JSON.stringify(packet));
+ if(embedded)window.parent.postMessage({type:'yd-offline-motifs',packet},'*');
+ if(online)try{localStorage.setItem(geometryKey,JSON.stringify(packet))}catch{}
+}
+addEventListener('storage',event=>{
+ if(event.key!==geometryKey||!event.newValue)return;
+ try{
+  const packet=JSON.parse(event.newValue);
+  if(validState(packet.cfg)&&JSON.stringify(packet.cfg)!==JSON.stringify(cfg)){
+   cfg=packet.cfg;lastConfig=JSON.stringify(cfg);past.length=0;future.length=0;render();
+  }
+ }catch{}
+});
+const past=[],future=[];let drag=null,sliderStart=null,notice='',geometry,curves;
+function equal(a,b){return Object.keys(standard).every(k=>a[k]===b[k]);}
+function remember(before){if(!before||equal(before,cfg))return;past.push(before);if(past.length>120)past.shift();future.length=0}
+function buttons(){ $('back').disabled=!past.length;$('forward').disabled=!future.length;$('reset').disabled=equal(cfg,standard);}
+function report(msg=''){notice=msg;const n=curves.filter(q=>q.used<cfg.radius-.0001).length;$('status').textContent=notice||(n?n+' 块窄板的圆角已取可容纳的最大半径。':'');}
+function svgEl(tag,attrs={}){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;}
+function grid(){
+ const g=$('grid');for(let i=0;i<=8;i++){
+ const color=(i===0||i===8)?'#9aa99d':'#d8ded1';g.append(svgEl('line',{x1:i,x2:i,y1:0,y2:8,stroke:color,'stroke-width':.022}),svgEl('line',{x1:0,x2:8,y1:i,y2:i,stroke:color,'stroke-width':.022}));
+ for(const [x,y,label] of [[i,-.22,i],[-.23,i+.075,i||'']]){const t=svgEl('text',{x,y,'text-anchor':'middle','font-size':'.245','font-family':'monospace',fill:'#667970'});t.textContent=label;g.append(t);}}
+ for(const [key,name] of nodes){
+ const option=document.createElement('option');option.value=key;option.textContent=name;$('pointSelect').append(option);
+ const el=svgEl('g',{class:'point','data-key':key,tabindex:'0',role:'button','aria-label':name});
+ const title=svgEl('title');title.textContent=name;el.append(title,svgEl('circle',{r:.29,class:'hit'}),svgEl('circle',{r:.13,class:'halo'}),svgEl('circle',{r:.083,class:'knob'}));$('handles').append(el);
+ el.addEventListener('focus',()=>select(key));el.addEventListener('keydown',event=>handleKey(event,key));
+ }}
+function render(msg=''){
+ geometry=baseGeometry(cfg);curves=shape(cfg,geometry);
+ const pts=geometry.pts;$('cutLines').replaceChildren(...cuts.map(([a,b])=>svgEl('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b][0],y2:pts[b][1],stroke:'#174b46','stroke-width':.058})));
+ for(const el of $('handles').children){const k=el.dataset.key;el.setAttribute('transform','translate('+pts[k].join(' ')+')');el.setAttribute('aria-label',nodes.find(n=>n[0]===k)[1]+' '+pts[k].map(fixed).join(', '));el.classList.toggle('sel',k===selected);}
+ $('pieces').replaceChildren(...curves.map((q,i)=>svgEl('path',{d:q.path,id:'piece-'+(i+1),'data-name':names[i]})));
+ $('gap').max=$('gapNum').max=geometry.gapMax;$('gapMax').textContent=fixed(geometry.gapMax);
+ for(const k of ['gap','radius']){$(k).value=cfg[k];$(k+'Num').value=fixed(cfg[k]);}
+ controls();buttons();report(msg);publishGeometry();
+}
+function controls(){
+ const [key,,type]=nodes.find(n=>n[0]===selected),p=geometry.pts[key],[min,max]=bounds(key,cfg);
+ $('pointSelect').value=key;$('snap').value=String(snap)==='0.25'?'.25':snap===.01?'.01':'1';
+ for(const [i,k] of ['x','y'].entries()){const field=$(k);field.disabled=type==='axis'?k==='x':type!==k;field.value=fixed(p[i]);field.min=field.disabled?0:rnd(min);field.max=field.disabled?8:rnd(max);}
+ $('pointHelp').textContent=type==='axis'?'交点沿中轴移动，中轴两端可独立调整。':type==='x'?'沿水平边界移动，可直接输入 X 坐标。':'沿竖直边界移动，可直接输入 Y 坐标。';
+}
+function select(key){selected=key;for(const el of $('handles').children)el.classList.toggle('sel',el.dataset.key===key);controls();}
+function move(key,want){
+ const [a,b]=bounds(key,cfg),n=rnd(clamp(want,a,b)),candidate={...cfg,[key]:n};
+ if(!validState(candidate)){report('此位置会挤压相邻板块，可先减小缝宽。');return false}
+ cfg=candidate;render(Math.abs(n-want)>.011?'已到达此端点的移动边界。':'');return true;
+}
+function valueFromPointer(event){const p=new DOMPoint(event.clientX,event.clientY).matrixTransform($('skeleton').getScreenCTM().inverse());return [p.x,p.y];}
+function finishDrag(event,cancel=false){if(!drag||event.pointerId!==drag.id)return;const d=drag;drag=null;if(cancel)cfg=d.before;else remember(d.before);if($('skeleton').hasPointerCapture(d.id))$('skeleton').releasePointerCapture(d.id);render(notice);}
+$('skeleton').addEventListener('pointerdown',event=>{
+ if(drag||event.button!==0)return;
+ let key=event.target.closest('.point')?.dataset.key;const p=valueFromPointer(event);
+ if(!key){const screenUnit=$('skeleton').getScreenCTM().a;const epsilon=clamp(17/screenUnit,.2,.55);
+ const closest=nodes.map(([k])=>[Math.hypot(...sub(p,geometry.pts[k])),k]).sort((a,b)=>a[0]-b[0])[0];if(closest[0]>epsilon)return;key=closest[1];}
+ event.preventDefault();select(key);const axis=nodes.find(n=>n[0]===key)[2]==='x'?0:1;
+ drag={key,id:event.pointerId,axis,offset:p[axis]-cfg[key],before:{...cfg},start:p};$('skeleton').setPointerCapture(event.pointerId);
+});
+$('skeleton').addEventListener('pointermove',event=>{if(!drag||drag.id!==event.pointerId)return;const p=valueFromPointer(event);if(Math.hypot(...sub(drag.start,p))<.035&&equal(cfg,drag.before))return;move(drag.key,rnd(Math.round((p[drag.axis]-drag.offset)/snap)*snap));});
+$('skeleton').addEventListener('pointerup',e=>finishDrag(e));$('skeleton').addEventListener('pointercancel',e=>finishDrag(e,true));$('skeleton').addEventListener('lostpointercapture',e=>{if(drag)finishDrag(e)});
+function handleKey(e,key){const type=nodes.find(n=>n[0]===key)[2],h=type==='x';const sign=e.key===(h?'ArrowLeft':'ArrowUp')?-1:e.key===(h?'ArrowRight':'ArrowDown')?1:0;if(!sign)return;e.preventDefault();const before={...cfg};move(key,cfg[key]+sign*(e.shiftKey?1:snap));remember(before);buttons();}
+$('pointSelect').onchange=e=>select(e.target.value);$('snap').onchange=e=>{snap=Number(e.target.value);};
+for(const k of ['x','y'])$(k).onchange=e=>{const before={...cfg},v=e.target.valueAsNumber;if(Number.isFinite(v))move(selected,v);controls();remember(before);buttons();};
+for(const k of ['gap','radius']){
+ const range=$(k),field=$(k+'Num');
+ range.oninput=()=>{if(!sliderStart)sliderStart={...cfg};cfg={...cfg,[k]:range.valueAsNumber};render();};
+ const finish=()=>{if(sliderStart){remember(sliderStart);sliderStart=null;buttons();}};range.onchange=finish;range.onblur=finish;
+ field.onchange=()=>{const v=field.valueAsNumber;if(!Number.isFinite(v)){render();return;}const before={...cfg},n=rnd(clamp(v,0,Number(field.max)));cfg={...cfg,[k]:n};remember(before);render(n!==rnd(v)?'数值已调整到可用范围。':'');};
+}
+$('back').onclick=()=>{if(!past.length)return;future.push({...cfg});cfg=past.pop();render('已撤销上一步。');};
+$('forward').onclick=()=>{if(!future.length)return;past.push({...cfg});cfg=future.pop();render('已重做上一步。');};
+$('reset').onclick=()=>{const before={...cfg};cfg={...standard};remember(before);render('已恢复标准母形。');};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{$('views').dataset.mode=b.dataset.view;document.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed',String(e===b)));});
+function download(text,mime,name){const url=URL.createObjectURL(new Blob([text],{type:mime})),link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function exportSvg(){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" width="800" height="800"><title>永字七巧板</title><metadata>'+JSON.stringify(cfg)+'</metadata>'+curves.map((q,i)=>'<path id="piece-'+(i+1)+'" fill="#174B46" d="'+q.path+'"/>').join('')+'</svg>';}
+$('saveSvg').onclick=()=>{download(exportSvg(),'image/svg+xml;charset=utf-8','永字七巧板_当前母形.svg');report('已生成七个独立轮廓的 SVG。');};
+function offlineFile(){const doc=document.documentElement.cloneNode(true);doc.querySelectorAll('script:not(#editorCode):not(#documentState),link[rel="preload"],link[rel="modulepreload"],script[src]').forEach(el=>el.remove());for(const id of ['brandMark','grid','cutLines','handles','pointSelect','pieces'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#documentState').textContent=JSON.stringify({cfg,selected,snap});return '<!doctype html>\n'+doc.outerHTML;}
+$('saveHtml').onclick=()=>{download(offlineFile(),'text/html;charset=utf-8','永字七巧板_形态编辑器.html');report('已将当前参数写入可离线编辑的 HTML。');};
+grid();$('brandMark').replaceChildren(...shape(standard).map(q=>svgEl('path',{fill:'#f1eee2',d:q.path})));render();
+</script></body></html>
